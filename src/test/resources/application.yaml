@@ -1,5 +1,5 @@
 app:
   jwt:
-    secret: ${JWT_SECRET}
+    secret: test-secret-test-secret-test-secret-123456
     access-expiry-minutes: 15
     refresh-expiry-days: 7
