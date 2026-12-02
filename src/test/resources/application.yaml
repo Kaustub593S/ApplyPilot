@@ -1,5 +1,5 @@
 app:
   jwt:
-    secret: test-secret-test-secret-test-secret-123456
+    secret: dGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtMTIzNDU2Nzg5MDEy
     access-expiry-minutes: 15
     refresh-expiry-days: 7
