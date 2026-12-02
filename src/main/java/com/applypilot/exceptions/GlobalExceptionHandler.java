@@ -20,6 +20,15 @@ public class GlobalExceptionHandler {
     ResponseEntity<Map<String, Object>> emailExists(EmailAlreadyUsedException ex) {
         return ResponseEntity.status(400).body(Map.of("error", ex.getMessage()));
     }
+    @ExceptionHandler(DuplicateApplicationException.class)
+    ResponseEntity<Map<String, Object>> applicationExists(DuplicateApplicationException ex) {
+        return ResponseEntity.status(400).body(Map.of("error", ex.getMessage()));
+    }
+    @ExceptionHandler(IllegalStatusTransitionException.class)
+    ResponseEntity<Map<String, Object>> applicationExists(IllegalStatusTransitionException ex) {
+        return ResponseEntity.status(400).body(Map.of("error", ex.getMessage()));
+    }
+
 
     @ExceptionHandler(InvalidCredentialsException.class)
     ResponseEntity<Map<String, Object>> invalidCredentials(InvalidCredentialsException ex) {

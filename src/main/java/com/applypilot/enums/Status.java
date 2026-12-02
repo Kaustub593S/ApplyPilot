@@ -1,7 +1,7 @@
 package com.applypilot.enums;
 
 public enum Status {
-    AVED, ANALYZED,
+    SAVED, ANALYZED,
     TAILORED, READY_FOR_REVIEW,
     APPLIED, INTERVIEW,
     REJECTED, GHOSTED,
