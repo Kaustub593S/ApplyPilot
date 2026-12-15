@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - postgres.yaml
+  - app.yaml
+# The Secret is applied separately (see README.md) so real values never live in Git.
+# To change the image tag without editing app.yaml:
+# images:
+#   - name: applypilot
+#     newName: ghcr.io/<you>/applypilot
+#     newTag: "0.1.1"

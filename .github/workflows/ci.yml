@@ -31,3 +31,13 @@ jobs:
         with:
           name: surefire-reports
           path: target/surefire-reports
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image (no push)
+        run: docker build -t applypilot:ci .

@@ -29,7 +29,8 @@ public class SecurityConfig {
                         .authenticationEntryPoint(entryPoint)     // no/invalid token -> 401
                         .accessDeniedHandler(deniedHandler))      // logged in but not allowed -> 403
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/auth/register", "/auth/login", "/auth/refresh", "/auth/logout").permitAll()                        .requestMatchers("/actuator/health").permitAll()
+                        .requestMatchers("/auth/register", "/auth/login", "/auth/refresh", "/auth/logout").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

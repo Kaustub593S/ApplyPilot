@@ -1,0 +1,20 @@
+# OPTIONAL: needs an ingress controller (e.g. ingress-nginx). Not included in kustomization.yaml.
+# Apply manually:  kubectl apply -f k8s/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: applypilot-api
+  namespace: applypilot
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: applypilot.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: applypilot-api
+                port:
+                  number: 8080

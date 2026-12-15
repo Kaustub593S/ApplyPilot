@@ -1,0 +1,12 @@
+# Non-secret settings. Passwords and the JWT secret live in the Secret instead.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: applypilot-config
+  namespace: applypilot
+data:
+  POSTGRES_DB: applyPilot
+  POSTGRES_USER: user
+  # "postgres" is the Service name defined in postgres.yaml
+  DB_URL: jdbc:postgresql://postgres:5432/applyPilot
+  JPA_SHOW_SQL: "false"

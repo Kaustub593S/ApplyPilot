@@ -21,5 +21,26 @@ services:
       timeout: 5s
       retries: 5
 
+  # The API itself. Only starts with:  docker compose --profile full up --build
+  # A plain `docker compose up` still starts just Postgres, so running the
+  # app from IntelliJ on port 8080 keeps working as before.
+  app:
+    profiles: ["full"]
+    build: .
+    image: applypilot:0.1.0
+    container_name: applyPilot-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      JPA_SHOW_SQL: "false"
+    ports:
+      - "8080:8080"
+
 volumes:
   postgres_data:
